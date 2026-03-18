@@ -16,8 +16,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-leaflet": "^5.0.0",
-    "react-router-dom": "^7.4.1",
-    "socket.io-client": "^4.8.1"
+    "react-router-dom": "^7.4.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
@@ -36,4 +35,3 @@
     "vitest": "^3.0.9"
   }
 }
-

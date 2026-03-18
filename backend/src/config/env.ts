@@ -14,7 +14,7 @@ const envSchema = z.object({
   MONGODB_URI: z.string().default("mongodb://localhost:27017/localpulse"),
   JWT_SECRET: z.string().default("change-me"),
   CLIENT_URL: z.string().default("http://localhost:5173"),
-  AI_SERVICE_URL: z.string().default("http://localhost:8000"),
+  AI_SERVICE_URL: z.string().optional(),
   USE_IN_MEMORY_DB: z
     .string()
     .optional()
@@ -26,3 +26,4 @@ const envSchema = z.object({
 });
 
 export const env = envSchema.parse(process.env);
+export const allowedOrigins = env.CLIENT_URL.split(",").map((value) => value.trim()).filter(Boolean);

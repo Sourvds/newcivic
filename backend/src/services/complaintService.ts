@@ -26,7 +26,7 @@ export async function createComplaint(options: {
   payload: unknown;
   reporterId: string;
   reporterName: string;
-  imageFilename?: string;
+  imageFile?: Express.Multer.File;
 }) {
   const input = complaintInputSchema.parse(options.payload);
 
@@ -35,7 +35,7 @@ export async function createComplaint(options: {
     description: input.description,
     reporterId: options.reporterId,
     location: input.location,
-    imageUrl: getStoredImageUrl(options.imageFilename),
+    imageUrl: getStoredImageUrl(options.imageFile),
     timeline: [
       {
         status: "Submitted",
@@ -48,7 +48,7 @@ export async function createComplaint(options: {
   const analysis = await analyzeComplaint(
     `${input.title}. ${input.description}`,
     input.location.address,
-    Boolean(options.imageFilename)
+    Boolean(options.imageFile)
   );
 
   complaint.category = analysis.category;
@@ -172,4 +172,3 @@ export async function updateComplaintStatus(options: {
 
   return complaint;
 }
-

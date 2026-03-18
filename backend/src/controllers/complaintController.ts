@@ -19,7 +19,7 @@ export async function createComplaintController(req: Request, res: Response) {
     },
     reporterId: req.user!.sub,
     reporterName: req.user!.email,
-    imageFilename: req.file?.filename
+    imageFile: req.file
   });
 
   res.status(201).json({ complaint });

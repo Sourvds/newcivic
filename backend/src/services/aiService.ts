@@ -1,5 +1,6 @@
 import axios from "axios";
 import { env } from "../config/env.js";
+import { analyzeLocally } from "./localAnalysisService.js";
 
 export interface AIAnalysisResult {
   category: "Road" | "Water" | "Sanitation" | "Electricity" | "Other";
@@ -26,11 +27,17 @@ const fallbackAnalysis: AIAnalysisResult = {
 };
 
 export async function analyzeComplaint(text: string, locationContext?: string, hasImage = false) {
+  const combinedText = locationContext ? `${text}. near ${locationContext}` : text;
+
+  if (!env.AI_SERVICE_URL) {
+    return analyzeLocally(combinedText, hasImage);
+  }
+
   try {
     const response = await axios.post<AIAnalysisResult>(
       `${env.AI_SERVICE_URL}/analyze`,
       {
-        text,
+        text: combinedText,
         locationContext,
         hasImage
       },
@@ -42,9 +49,8 @@ export async function analyzeComplaint(text: string, locationContext?: string, h
     return {
       ...response.data,
       modelVersion: response.data.modelVersion || "hybrid-v1"
-    };
+      };
   } catch {
-    return fallbackAnalysis;
+    return analyzeLocally(combinedText, hasImage) ?? fallbackAnalysis;
   }
 }
-
