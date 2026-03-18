@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.env
+.venv/
+__pycache__/
+*.pyc
+uploads/
+backend/uploads/*
+!backend/uploads/.gitkeep
+ai-engine/app/models/*.joblib
+ai-engine/app/models/*.json
+ai-engine/.pytest_cache/
+coverage/
+logs/
+*.tsbuildinfo

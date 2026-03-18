@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Road & Infrastructure",
+    "slug": "road-infrastructure",
+    "contactEmail": "roads@localpulse.demo",
+    "supportedCategories": ["Road"],
+    "defaultResolutionDays": 5
+  },
+  {
+    "name": "Water Supply Department",
+    "slug": "water-supply",
+    "contactEmail": "water@localpulse.demo",
+    "supportedCategories": ["Water"],
+    "defaultResolutionDays": 4
+  },
+  {
+    "name": "Sanitation Department",
+    "slug": "sanitation",
+    "contactEmail": "sanitation@localpulse.demo",
+    "supportedCategories": ["Sanitation"],
+    "defaultResolutionDays": 3
+  },
+  {
+    "name": "Electricity Department",
+    "slug": "electricity",
+    "contactEmail": "electricity@localpulse.demo",
+    "supportedCategories": ["Electricity"],
+    "defaultResolutionDays": 2
+  }
+]
+

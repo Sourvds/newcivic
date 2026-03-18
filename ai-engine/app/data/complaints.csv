@@ -1,0 +1,22 @@
+text,category,severity,resolution_days
+"Large pothole outside school causing bike accidents",Road,High,5
+"Streetlight not working on highway stretch",Electricity,High,3
+"Overflowing garbage near vegetable market",Sanitation,High,2
+"Water leakage near public park entrance",Water,Medium,4
+"Broken drain cover near bus depot",Road,Critical,6
+"Flickering transformer sparks in residential lane",Electricity,Critical,2
+"Uncollected waste behind apartment complex",Sanitation,Medium,3
+"Burst pipeline flooding main road for two days",Water,Critical,2
+"Cracked footpath tiles near hospital gate",Road,Medium,6
+"Streetlights out in colony for one week",Electricity,Medium,4
+"Garbage bin missing in busy market zone",Sanitation,Low,4
+"Low pressure water supply and leakage at junction",Water,High,3
+"Huge pothole near railway station",Road,Critical,5
+"Open garbage pile attracting stray dogs",Sanitation,High,2
+"Power line hanging low over crossing",Electricity,Critical,2
+"Water tank overflow in civic center",Water,Low,5
+"Road shoulder collapsed after rain",Road,High,6
+"Sewage smell and waste accumulation near canal",Sanitation,Medium,4
+"Frequent power outage in lane 4",Electricity,Low,4
+"Pipe burst near school playground",Water,High,3
+

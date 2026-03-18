@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Large pothole near school gate",
+    "description": "A deep pothole is making it dangerous for school buses and bikes every morning.",
+    "category": "Road",
+    "severity": "High",
+    "department": "Road & Infrastructure",
+    "status": "In Progress",
+    "location": { "lat": 18.5204, "lng": 73.8567, "address": "School Road, Pune" }
+  },
+  {
+    "title": "Water leakage on main road",
+    "description": "Continuous leakage has flooded the footpath and is affecting nearby shops.",
+    "category": "Water",
+    "severity": "Critical",
+    "department": "Water Supply Department",
+    "status": "Under Review",
+    "location": { "lat": 19.0760, "lng": 72.8777, "address": "MG Road, Mumbai" }
+  }
+]
+
