@@ -1,9 +1,23 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const runtimeBaseUrl = (() => {
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL;
+  }
+
+  if (typeof window !== "undefined") {
+    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+      return "http://localhost:5000/api";
+    }
+
+    return "/api";
+  }
+
+  return "/api";
+})();
 
 export const api = axios.create({
-  baseURL
+  baseURL: runtimeBaseUrl
 });
 
 api.interceptors.request.use((config) => {
@@ -13,4 +27,3 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
-
